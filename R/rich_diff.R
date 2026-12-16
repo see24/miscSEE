@@ -15,7 +15,7 @@
 #' @export
 #'
 #' @examples
-rich_diff <- function(gh_file_path, wch_commits = c(1,2)){
+rich_diff <- function(gh_file_path, wch_commits = c(1,2), mode = "sidebyside", ...){
 
 
   commit_shas <- git2r::commits(n=max(wch_commits))
@@ -36,7 +36,7 @@ rich_diff <- function(gh_file_path, wch_commits = c(1,2)){
   # compute differences and visualise
   diffobj::diffChr(earlier_commit,
                    later_commit,
-                   mode = "sidebyside")
+                   mode = mode, ...)
 
 }
 
